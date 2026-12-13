@@ -1,67 +1,221 @@
-*{
+
+/* General settings */
+
+* {
     margin: 0;
     padding: 0;
-    color: rgb(255, 255, 255);
-    font-family:Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #111;
+    color: white;
+}
+
+/* Navigation */
+
+header {
+    width: 100%;
+}
+
+#navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #222;
+}
+
+#navbar a {
+    color: white;
     text-decoration: none;
+    font-size: 17px;
+    transition: color 0.3s ease;
 }
 
-body{
-    background: url(images/background.webp)no-repeat center center fixed;
-    background-size: cover;
+#navbar a:hover {
+    color: rgb(255, 166, 0);
 }
-#navbar{
-    border: 10px solid;
-    border-color:transparent;
-    border-radius: 8px;
-    margin:10px 20px 0px 15px;
-    font-size: 30px;
-    background-color: #0e1a2bc1;
-}
-a:hover{
-    color: rgba(255, 0, 170, 0.823);
-    font-size: 31px;
-    font-weight: bold;
-    transition: 0.4s;
-}
-#about{
-    margin-top: 100px;
-    width: auto;
-    text-align: center;
-    height: 400px;
-}
-button{
-    margin-top: 40px;
-}
-.box{
-    border: 1px solid;
-    border-radius: 10px;
-    width:500px;
-    height: auto;
-    text-align: center;
-    font-size: 40px;
 
-    margin-top: 5px;
-    margin-left: 33%;
-        border-color: rgba(10, 104, 191, 0.578);
-    background-color: rgba(10, 104, 191, 0.578);
-    color:rgba(212, 202, 192, 0.711);
+/* Main introduction */
+
+main {
+    flex: 1;
 }
-.box1{
-    border: 1px solid;
-    width: 450px;
+
+#about {
+    width: 100%;
+    min-height: 400px;
+    padding: 80px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 40px;
-    font-weight: bold;
-    margin-top: 5%;
-    margin-left: 35%;
-    background-color: rgba(0, 255, 255, 0.323);
-    border-color: transparent;
-    border-radius: 20px;
-    color: rgba(0, 0, 0, 0.847);
 }
-.foot{
-    margin-top: 20px;
+
+.intro {
+    width: 100%;
+}
+
+#par {
+    font-size: clamp(25px, 4vw, 40px);
+    line-height: 1.5;
+    max-width: 650px;
+    margin: auto;
+}
+
+#par strong {
+    color: rgb(255, 166, 0);
+}
+
+/* Social media icons */
+
+.social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.social img:hover {
+    transform: scale(1.15);
+}
+
+/* Welcome box */
+
+.box {
+    width: min(85%, 850px);
+    min-height: 180px;
+    margin: 35px auto 60px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    border: 2px solid rgb(255, 166, 0);
+    border-radius: 12px;
+    font-size: clamp(18px, 3vw, 25px);
+}
+
+/* Footer */
+
+footer {
+    width: 100%;
+    background-color: rgb(255, 166, 0);
+    margin-top: auto;
+}
+
+.foot {
+    padding: 18px 5%;
+}
+
+.foot p {
+    text-align: right;
     color: black;
-    background-color: white;
+    font-size: 14px;
+}
+
+/* Tablets */
+
+@media screen and (max-width: 768px) {
+
+    #navbar {
+        justify-content: center;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    #navbar a {
+        font-size: 16px;
+    }
+
+    #about {
+        min-height: 350px;
+        padding-top: 65px;
+    }
+
+    .box {
+        width: 90%;
+    }
+}
+
+/* Mobile phones */
+
+@media screen and (max-width: 480px) {
+
+    #navbar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        text-align: center;
+        padding: 20px 12px;
+    }
+
+    #navbar a {
+        font-size: 15px;
+    }
+
+    #about {
+        min-height: 300px;
+        padding: 55px 15px 25px;
+    }
+
+    #par {
+        font-size: 27px;
+    }
+
+    .social {
+        gap: 20px;
+    }
+
+    .social img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .box {
+        width: 90%;
+        min-height: 150px;
+        margin: 25px auto 40px;
+        padding: 25px 12px;
+        font-size: 19px;
+    }
+
+    .foot {
+        padding: 15px;
+    }
+
+    .foot p {
+        text-align: center;
+        font-size: 12px;
+    }
 }
